@@ -163,26 +163,28 @@ window.addEventListener("keydown", event => {
   keys[event.key.toLowerCase()] = true;
 });
 window.addEventListener("keyup", event => { keys[event.key.toLowerCase()] = false; });
-// MOBILE TOUCH CONTROLS
+// TOUCH / POINTER CONTROLS
 function bindTouchControl(buttonId, keyName) {
   const button = document.getElementById(buttonId);
+  if (!button) {
+    console.warn(`Touch control #${buttonId} was not found.`);
+    return;
+  }
 
   button.addEventListener("pointerdown", event => {
     event.preventDefault();
-    button.setPointerCapture(event.pointerId);
+    if (button.setPointerCapture) button.setPointerCapture(event.pointerId);
     keys[keyName] = true;
   });
 
-  function releaseControl(event) {
-    event.preventDefault();
+  const releaseControl = event => {
+    if (event) event.preventDefault();
     keys[keyName] = false;
-  }
+  };
 
   button.addEventListener("pointerup", releaseControl);
   button.addEventListener("pointercancel", releaseControl);
-  button.addEventListener("lostpointercapture", () => {
-    keys[keyName] = false;
-  });
+  button.addEventListener("lostpointercapture", () => releaseControl());
 }
 
 bindTouchControl("touch-left", "arrowleft");
