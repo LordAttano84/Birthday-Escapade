@@ -163,6 +163,31 @@ window.addEventListener("keydown", event => {
   keys[event.key.toLowerCase()] = true;
 });
 window.addEventListener("keyup", event => { keys[event.key.toLowerCase()] = false; });
+// MOBILE TOUCH CONTROLS
+function bindTouchControl(buttonId, keyName) {
+  const button = document.getElementById(buttonId);
+
+  button.addEventListener("pointerdown", event => {
+    event.preventDefault();
+    button.setPointerCapture(event.pointerId);
+    keys[keyName] = true;
+  });
+
+  function releaseControl(event) {
+    event.preventDefault();
+    keys[keyName] = false;
+  }
+
+  button.addEventListener("pointerup", releaseControl);
+  button.addEventListener("pointercancel", releaseControl);
+  button.addEventListener("lostpointercapture", () => {
+    keys[keyName] = false;
+  });
+}
+
+bindTouchControl("touch-left", "arrowleft");
+bindTouchControl("touch-right", "arrowright");
+bindTouchControl("touch-jump", " ");
 
 const world = {
   width: 1500, ground: 495, camera: 0,

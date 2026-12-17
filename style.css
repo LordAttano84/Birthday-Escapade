@@ -101,3 +101,52 @@ h1 { font-family: "Press Start 2P", monospace; font-size: clamp(18px, 3vw, 30px)
   .unlock-button { right: 10px; bottom: 10px; max-width: calc(100vw - 20px); }
   .final-caption { font-size: 14px; }
 }
+
+/* MOBILE PLATFORMER TOUCH CONTROLS */
+.touch-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: min(1100px, 100%);
+  gap: 20px;
+  padding: 8px 12px;
+}
+
+.touch-movement {
+  display: flex;
+  gap: 16px;
+}
+
+.touch-controls button {
+  width: 68px;
+  height: 58px;
+  border: 2px solid var(--cyan);
+  border-radius: 14px;
+  background: rgba(30, 25, 65, 0.95);
+  color: white;
+  font-family: "Press Start 2P", monospace;
+  font-size: 17px;
+  box-shadow: 0 0 12px rgba(105, 234, 255, 0.35);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#touch-jump {
+  width: 100px;
+  background: linear-gradient(135deg, #f041b4, #663ed2);
+  border-color: var(--pink);
+  font-size: 11px;
+}
+
+.touch-controls button:active {
+  transform: scale(0.94);
+  filter: brightness(1.3);
+}
+
+/* Hide touch controls on ordinary mouse/keyboard devices */
+@media (hover: hover) and (pointer: fine) {
+  .touch-controls {
+    display: none;
+  }
+}

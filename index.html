@@ -98,7 +98,16 @@
         </div>
         <div class="heart-counter"><span id="heart-count">0</span> / 5 <span aria-hidden="true">♥</span></div>
       </div>
-      <canvas id="game-canvas" width="1100" height="560" aria-label="Platform game. Use left and right arrows to move and space to jump."></canvas>
+      <canvas id="game-canvas" width="1100" height="560" aria-label="Platform game. Use left and right arrows to move and space to jump.">
+        <div class="touch-controls">
+  <div class="touch-movement">
+    <button type="button" id="touch-left" aria-label="Move left">◀</button>
+    <button type="button" id="touch-right" aria-label="Move right">▶</button>
+  </div>
+
+  <button type="button" id="touch-jump" aria-label="Jump">JUMP ↑</button>
+</div>
+      </canvas>
       <div class="game-controls">
         <span>Move: ← → or A / D</span>
         <span>Jump: Space / ↑ / W</span>
