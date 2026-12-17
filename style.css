@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+:root {
+  --pink: #ff63c7;
+  --cyan: #69eaff;
+  --purple: #9d79ff;
+  --ink: #0d1025;
+  --panel: rgba(13, 12, 34, .88);
+  --text: #fff7ff;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: #0c1027; color: var(--text); }
+body { font-family: "Rajdhani", sans-serif; overflow: hidden; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+.page { display: none; position: fixed; inset: 0; width: 100%; height: 100%; overflow: auto; }
+.page.active { display: flex; }
+.welcome-page {
+  align-items: stretch; justify-content: center;
+  background: url("assets/splashscreen.webp") center center / cover no-repeat;
+}
+.welcome-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,8,28,.05), rgba(10,8,28,.10) 48%, rgba(8,7,25,.62)); }
+.welcome-content { position: relative; z-index: 1; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 0 20px 11vh; }
+.edition-label, .eyebrow { font-family: "Press Start 2P", monospace; letter-spacing: .06em; color: var(--cyan); text-shadow: 0 0 12px rgba(105,234,255,.55); font-size: clamp(9px, 1.2vw, 13px); text-align: center; }
+.edition-label { color: #fff; margin-bottom: 22px; text-shadow: 2px 2px #a92788, 0 0 15px #ff65d0; }
+.neon-button {
+  border: 2px solid var(--cyan); color: #fff; background: linear-gradient(135deg, rgba(240,65,180,.95), rgba(102,62,210,.96));
+  padding: 13px 22px; font-family: "Press Start 2P", monospace; font-size: clamp(9px, 1.1vw, 12px);
+  line-height: 1.7; text-shadow: 1px 2px #46205e; box-shadow: 0 0 0 3px rgba(10,10,30,.8), 0 0 22px rgba(255,91,202,.6);
+  transition: transform .15s ease, filter .15s ease;
+}
+.neon-button:hover { transform: translateY(-2px); filter: brightness(1.18); }
+.start-button { min-width: 250px; }
+.city-page, .platformer-page {
+  background: linear-gradient(rgba(10,10,30,.72), rgba(10,10,30,.82)), url("assets/vice-city-background.webp") center / cover fixed no-repeat;
+  align-items: center; justify-content: center; padding: 28px 18px;
+}
+.page-content { width: min(1050px, 100%); max-height: 94vh; overflow: auto; padding: clamp(20px, 4vw, 42px); background: var(--panel); border: 1px solid rgba(105,234,255,.55); box-shadow: 0 0 30px rgba(92,72,220,.28), inset 0 0 35px rgba(255,83,197,.06); backdrop-filter: blur(7px); }
+.challenge-panel { max-width: 790px; }
+.page-content .eyebrow { text-align: left; margin: 0 0 17px; }
+h1 { font-family: "Press Start 2P", monospace; font-size: clamp(18px, 3vw, 30px); line-height: 1.55; color: #fff; text-shadow: 3px 3px #9a2a9c, 0 0 18px rgba(255,83,197,.35); margin: 0 0 12px; }
+.intro { color: #d9d6ee; font-size: 20px; margin: 0 0 22px; }
+.riddle-card { border-left: 4px solid var(--pink); padding: 12px 20px; background: rgba(255,255,255,.055); font-size: clamp(17px, 2vw, 21px); line-height: 1.45; }
+.riddle-card p { margin: 7px 0; }
+.riddle-question { color: #ffb9e7; font-weight: 700; }
+.answer-form { margin-top: 22px; }
+.answer-form label { display: block; font-family: "Press Start 2P", monospace; color: var(--cyan); font-size: 10px; margin-bottom: 10px; }
+.input-row { display: flex; gap: 10px; }
+.input-row input { flex: 1; min-width: 0; background: #11152f; color: white; border: 1px solid #8c78d8; padding: 12px 14px; outline: none; font-size: 19px; }
+.input-row input:focus { border-color: var(--pink); box-shadow: 0 0 12px rgba(255,99,199,.3); }
+.feedback { min-height: 25px; color: #ffb9e7; font-weight: 700; font-size: 18px; }
+.reward-page { display: none; background: url("assets/reward-background.jpg") center center / cover no-repeat; align-items: center; justify-content: center; }
+.reward-page.active { display: flex; }
+.letter-reward {
+  width: auto;
+  height: 100vh;
+  max-width: 100vw;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+.reward-video { width: 100%; height: 100%; object-fit: contain; background: #000; }
+.unlock-button { position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 10; }
+.crossword-panel { width: min(1180px, 100%); }
+.crossword-layout { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(260px, .9fr); gap: 28px; align-items: start; }
+.crossword-grid { display: grid; grid-template-columns: repeat(11, minmax(23px, 42px)); grid-template-rows: repeat(6, minmax(23px, 42px)); gap: 3px; width: max-content; max-width: 100%; }
+.crossword-cell { position: relative; width: 100%; height: 100%; background: #f8f4ff; border: 1px solid #c8a8ff; }
+.crossword-cell input { width: 100%; height: 100%; border: 0; outline: 0; text-align: center; text-transform: uppercase; background: transparent; color: #17122d; font-family: "Press Start 2P", monospace; font-size: clamp(10px, 1.6vw, 16px); padding: 0; }
+.crossword-cell:focus-within { outline: 3px solid var(--pink); z-index: 2; }
+.cell-number { position: absolute; top: 1px; left: 3px; color: #5e4a80; font: 8px Arial, sans-serif; pointer-events: none; }
+.clues { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.clue-group { background: rgba(255,255,255,.055); border: 1px solid rgba(255,99,199,.25); padding: 13px 16px; }
+.clue-group h2 { font-family: "Press Start 2P", monospace; color: var(--cyan); font-size: 11px; }
+.clue-group p { font-size: 17px; margin: 8px 0; line-height: 1.25; }
+.clue-group b { color: #ff9bdd; }
+.crossword-tip { color: #c6c1dd; font-size: 15px; }
+.platformer-page { flex-direction: column; gap: 8px; padding: 14px; }
+.game-hud { width: min(1100px, 100%); display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.game-hud .eyebrow { text-align: left; margin: 0 0 8px; }
+.game-hud h1 { font-size: clamp(14px, 2vw, 21px); margin: 0; }
+.heart-counter { font-family: "Press Start 2P", monospace; color: #fff; white-space: nowrap; font-size: 15px; padding: 12px; background: rgba(8,8,26,.8); border: 1px solid var(--pink); }
+.heart-counter span:last-child { color: #ff5a9e; font-size: 22px; }
+#game-canvas { display: block; width: min(1100px, 100%); height: auto; max-height: 69vh; border: 2px solid rgba(105,234,255,.8); background: #181a3a; image-rendering: pixelated; box-shadow: 0 0 22px rgba(105,234,255,.2); }
+.game-controls { width: min(1100px, 100%); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 18px; color: #e7dff4; font-size: 16px; }
+.game-feedback { margin: 0; text-align: center; }
+.final-unlock-button { margin-top: 2px; }
+.final-caption { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); margin: 0; padding: 8px 14px; background: rgba(0,0,0,.55); color: white; font-size: 20px; white-space: nowrap; }
+[hidden] { display: none !important; }
+
+@media (max-width: 760px) {
+  .city-page { padding: 12px; }
+  .page-content { max-height: 96vh; padding: 18px; }
+  .crossword-layout { grid-template-columns: 1fr; gap: 14px; }
+  .crossword-grid { grid-template-columns: repeat(11, minmax(22px, 1fr)); grid-template-rows: repeat(6, minmax(22px, 1fr)); width: 100%; }
+  .clues { grid-template-columns: 1fr; }
+  .input-row { flex-direction: column; }
+  .input-row .neon-button { width: 100%; }
+  .game-controls { font-size: 13px; justify-content: center; }
+  .game-hud { align-items: flex-start; }
+  .heart-counter { font-size: 11px; padding: 9px; }
+  .unlock-button { right: 10px; bottom: 10px; max-width: calc(100vw - 20px); }
+  .final-caption { font-size: 14px; }
+}

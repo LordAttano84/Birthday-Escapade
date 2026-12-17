@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#17122d" />
+  <title>A Birthday Adventure</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app">
+    <!-- PAGE 1: WELCOME -->
+    <section id="page-welcome" class="page welcome-page active" aria-label="Welcome">
+      <div class="welcome-shade"></div>
+      <div class="welcome-content">
+        <p class="edition-label">✦ A BIRTHDAY SPECIAL EDITION ✦</p>
+        <button id="start-button" class="neon-button start-button">Press Any Button</button>
+      </div>
+    </section>
+
+    <!-- PAGE 2: RIDDLE -->
+    <section id="page-riddle" class="page city-page" aria-label="Riddle challenge">
+      <div class="page-content challenge-panel">
+        <p class="eyebrow">MISSION 01 · THE FIRST TEST</p>
+        <h1>Who's the mystery?</h1>
+        <p class="intro">Solve the riddle to discover your first surprise.</p>
+        <div class="riddle-card">
+          <p>I have no ears, yet I hear everything.</p>
+          <p>I have no mouth, yet somehow everyone knows what I know.</p>
+          <p>I am never invited into a conversation, but I always find my way in.</p>
+          <p>I collect information that was never meant for me.</p>
+          <p>I am not a journalist, not a detective, and definitely not innocent.</p>
+          <p class="riddle-question">Who am I? 😂</p>
+        </div>
+        <form id="riddle-form" class="answer-form">
+          <label for="riddle-answer">YOUR ANSWER</label>
+          <div class="input-row">
+            <input id="riddle-answer" type="text" autocomplete="off" placeholder="Type your answer..." />
+            <button class="neon-button" type="submit">Submit</button>
+          </div>
+          <p id="riddle-feedback" class="feedback" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- PAGE 3: RIDDLE REWARD -->
+    <section id="page-riddle-reward" class="page reward-page" aria-label="Riddle reward">
+      <img class="letter-reward" src="assets/riddle-letter.webp" alt="Birthday letter reward" />
+      <button id="unlock-crossword" class="neon-button unlock-button">Unlock Next Challenge →</button>
+    </section>
+
+    <!-- PAGE 4: CROSSWORD -->
+    <section id="page-crossword" class="page city-page" aria-label="Crossword challenge">
+      <div class="page-content crossword-panel">
+        <p class="eyebrow">MISSION 02 · THE WORD GAME</p>
+        <h1>Crossword Puzzle</h1>
+        <p class="intro">Fill every square. The words intersect, so one letter can help solve more than one clue.</p>
+        <div class="crossword-layout">
+          <div>
+            <div id="crossword-grid" class="crossword-grid" aria-label="Interactive crossword grid"></div>
+            <p id="crossword-feedback" class="feedback" aria-live="polite">Complete every word to unlock your next surprise.</p>
+          </div>
+          <div class="clues">
+            <div class="clue-group">
+              <h2>ACROSS</h2>
+              <p><b>4.</b> Your favorite character in your favorite game. (5)</p>
+              <p><b>5.</b> Someone in your family who is feisty, sassy, and enchanting. (5)</p>
+              <p><b>6.</b> Someone in your family who is tender-hearted, radiant, and unapologetic. (5)</p>
+              <p><b>7.</b> The most patient person I know. (5)</p>
+            </div>
+            <div class="clue-group">
+              <h2>DOWN</h2>
+              <p><b>1.</b> The angriest person you know. (4)</p>
+              <p><b>2.</b> Our favorite food. (4)</p>
+              <p><b>3.</b> Your favorite drink. (4)</p>
+            </div>
+            <p class="crossword-tip">Tip: Click a square and type one letter. Use the arrow keys to move.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: CROSSWORD REWARD -->
+    <section id="page-crossword-reward" class="page reward-page video-reward-page" aria-label="Crossword reward">
+      <video id="crossword-reward-video" class="reward-video" controls playsinline preload="metadata">
+        <source src="assets/crossword-reward.mp4" type="video/mp4" />
+        Your browser does not support embedded video.
+      </video>
+      <button id="unlock-platformer" class="neon-button unlock-button">Unlock Next Challenge →</button>
+    </section>
+
+    <!-- PAGE 6: PLATFORMER -->
+    <section id="page-platformer" class="page platformer-page" aria-label="Platforming game">
+      <div class="game-hud">
+        <div>
+          <p class="eyebrow">MISSION 03 · THE RESCUE</p>
+          <h1>Find the Five Hearts</h1>
+        </div>
+        <div class="heart-counter"><span id="heart-count">0</span> / 5 <span aria-hidden="true">♥</span></div>
+      </div>
+      <canvas id="game-canvas" width="1100" height="560" aria-label="Platform game. Use left and right arrows to move and space to jump."></canvas>
+      <div class="game-controls">
+        <span>Move: ← → or A / D</span>
+        <span>Jump: Space / ↑ / W</span>
+        <span>Collect all 5 hearts, then reach the princess.</span>
+      </div>
+      <p id="game-feedback" class="feedback game-feedback" aria-live="polite">The princess is waiting at the end of the road. Good luck!</p>
+      <button id="open-final-reward" class="neon-button final-unlock-button" hidden>Rescue complete — claim final reward →</button>
+    </section>
+
+    <!-- PAGE 7: FINAL REWARD -->
+    <section id="page-final-reward" class="page reward-page final-reward-page" aria-label="Final reward">
+      <video id="final-reward-video" class="reward-video" controls playsinline preload="metadata">
+        <source src="assets/final-reward.mp4" type="video/mp4" />
+        Your browser does not support embedded video.
+      </video>
+      <p class="final-caption">You made it to the end. Happy Birthday! ❤️</p>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
